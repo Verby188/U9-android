@@ -2388,9 +2388,7 @@ function MultiGame({
   const loadFriendsForLobby = () => {
     const user = window.U9_USER;
     if(!user)return;
-    const dbUrl = 'https://u9-game-default-rtdb.europe-west1.firebasedatabase.app';
-    fetch(dbUrl+'/users/'+user.uid+'/friends.json')
-      .then(r=>r.json())
+    window.u9Get('users/'+user.uid+'/friends')
       .then(data=>{if(data&&typeof data==='object')setFriendsList(Object.entries(data));})
       .catch(()=>{});
   };
@@ -3551,15 +3549,30 @@ let _u9Friends = {};
 let _u9OnlineInterval = null;
 
 // ── Firebase REST ──
-async function u9Get(path){
-  try{const r=await fetch(U9_DB+'/'+path+'.json');if(!r.ok)return null;return r.json();}catch(e){return null;}
+// Joueur connecté : chaque requête porte son jeton (?auth=…), pour que les règles Firebase
+// puissent vérifier qu'il ne touche qu'à ses données. Invité : la requête part sans jeton.
+// `token` sert à l'inscription, avant que window.U9_USER existe.
+async function _u9Auth(token){
+  const user=window.U9_USER;
+  if(!token&&user){
+    await u9EnsureToken();
+    if(window.U9_USER!==user)throw new Error('session terminée');
+    // Un jeton périmé ferait refuser la requête : on ne l'envoie que s'il est valide.
+    if(user.idToken&&Date.now()<user.tokenExpiry)token=user.idToken;
+  }
+  return token?'?auth='+encodeURIComponent(token):'';
 }
-async function u9Set(path,data){
-  try{await fetch(U9_DB+'/'+path+'.json',{method:'PUT',body:JSON.stringify(data),headers:{'Content-Type':'application/json'}});}catch(e){}
+async function u9Get(path,token){
+  try{const r=await fetch(U9_DB+'/'+path+'.json'+await _u9Auth(token));if(!r.ok)return null;return await r.json();}catch(e){return null;}
 }
-async function u9Del(path){
-  try{await fetch(U9_DB+'/'+path+'.json',{method:'DELETE'});}catch(e){}
+async function _u9Write(method,path,data,token){
+  try{
+    const r=await fetch(U9_DB+'/'+path+'.json'+await _u9Auth(token),{method,body:data===undefined?undefined:JSON.stringify(data),headers:{'Content-Type':'application/json'}});
+    if(!r.ok)console.warn('Firebase',method,path,r.status);
+  }catch(e){}
 }
+function u9Set(path,data,token){return _u9Write('PUT',path,data,token);}
+function u9Del(path){return _u9Write('DELETE',path);}
 // Exposer globalement pour les composants React
 window.u9Get = u9Get;
 window.u9SendFCM = u9SendFCM;
@@ -3778,17 +3791,30 @@ window.u9ApplyUpdate = function(){
 })();
 
 // ── Token refresh ──
-async function u9EnsureToken(){
-  if(!window.U9_USER?.refreshToken)return;
-  if(window.U9_USER.tokenExpiry&&Date.now()<window.U9_USER.tokenExpiry-60000)return;
+let _u9Refreshing=null; // un seul renouvellement à la fois, partagé par les requêtes simultanées
+function u9EnsureToken(){
+  const user=window.U9_USER;
+  if(!user?.refreshToken)return Promise.resolve();
+  if(user.idToken&&Date.now()<user.tokenExpiry-60000)return Promise.resolve();
+  if(!_u9Refreshing)_u9Refreshing=_u9RefreshToken(user).finally(()=>{_u9Refreshing=null;});
+  return _u9Refreshing;
+}
+async function _u9RefreshToken(user){
   try{
     const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${U9_KEY}`,{
       method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:`grant_type=refresh_token&refresh_token=${window.U9_USER.refreshToken}`
+      body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(user.refreshToken)}`
     });
     const d=await r.json();
-    if(d.id_token){window.U9_USER.idToken=d.id_token;window.U9_USER.refreshToken=d.refresh_token;window.U9_USER.tokenExpiry=Date.now()+3600000;
-      const s=JSON.parse(localStorage.getItem('u9_user')||'{}');s.refreshToken=d.refresh_token;localStorage.setItem('u9_user',JSON.stringify(s));}
+    if(window.U9_USER!==user)return; // déconnecté entre-temps
+    if(d.id_token){
+      user.idToken=d.id_token;user.refreshToken=d.refresh_token;user.tokenExpiry=Date.now()+3600000;
+      const s=JSON.parse(localStorage.getItem('u9_user')||'{}');s.refreshToken=d.refresh_token;localStorage.setItem('u9_user',JSON.stringify(s));
+    }else if(/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_DISABLED|USER_NOT_FOUND/.test(d.error?.message||'')){
+      // Compte supprimé (p. ex. depuis Total 10) ou session révoquée : il faut se reconnecter.
+      u9Logout();
+      document.getElementById('u9-err').textContent='Session expirée, reconnecte-toi.';
+    }
   }catch(e){}
 }
 
@@ -3823,10 +3849,10 @@ async function u9DoAuth(){
     if(isReg){
       const taken=await u9Get('pseudos/'+pseudo.toLowerCase());
       if(taken){errEl.textContent='Ce pseudo est déjà pris.';document.getElementById('u9-auth-btn').textContent='Créer le compte';return;}
-      await u9Set('users/'+d.localId,{pseudo,email,created:Date.now()});
-      await u9Set('pseudos/'+pseudo.toLowerCase(),d.localId);
+      await u9Set('users/'+d.localId,{pseudo,email,created:Date.now()},d.idToken);
+      await u9Set('pseudos/'+pseudo.toLowerCase(),d.localId,d.idToken);
     }
-    const profile=await u9Get('users/'+d.localId)||{};
+    const profile=await u9Get('users/'+d.localId,d.idToken)||{};
     window.U9_USER={uid:d.localId,email,pseudo:profile.pseudo||pseudo||email.split('@')[0],
       idToken:d.idToken,refreshToken:d.refreshToken,tokenExpiry:Date.now()+3600000,fcmToken:null};
     localStorage.setItem('u9_user',JSON.stringify({uid:d.localId,email,pseudo:window.U9_USER.pseudo,refreshToken:d.refreshToken}));
@@ -3908,7 +3934,8 @@ function u9TryRestoreSession(){
   if(!saved)return false;
   try{
     const u=JSON.parse(saved);
-    window.U9_USER={uid:u.uid,email:u.email,pseudo:u.pseudo,idToken:null,refreshToken:u.refreshToken||null,tokenExpiry:0,fcmToken:null};
+    if(!u.refreshToken){localStorage.removeItem('u9_user');return false;} // session d'une ancienne version, sans jeton
+    window.U9_USER={uid:u.uid,email:u.email,pseudo:u.pseudo,idToken:null,refreshToken:u.refreshToken,tokenExpiry:0,fcmToken:null};
     u9OnLoggedIn();
     // Traiter le code en attente après restauration de session
     if(window._u9PendingCode){
@@ -4120,8 +4147,7 @@ async function u9SearchFriend(){
   if(q.length<2){res.innerHTML='';return;}
   const uid=await u9Get('pseudos/'+q);
   if(!uid||uid===window.U9_USER?.uid){res.innerHTML='<div style="color:rgba(255,255,255,.4);font-size:.8rem;padding:.3rem">Aucun résultat</div>';return;}
-  const profile=await u9Get('users/'+uid)||{};
-  const pseudo=profile.pseudo||q;
+  const pseudo=await u9Get('users/'+uid+'/pseudo')||q; // le reste du profil (email) ne nous regarde pas
   const alreadyFriend=_u9Friends[uid];
   const existing=window.U9_USER?await u9Get('users/'+uid+'/friendRequests/'+window.U9_USER.uid):null;
   res.innerHTML=`<div class="u9-friend-row">
@@ -4281,13 +4307,12 @@ function u9InitOffline(){
 }
 
 // ── Invite amis dans le lobby U9 (JS pur, indépendant de React) ──
-const U9_DB_URL='https://u9-game-default-rtdb.europe-west1.firebasedatabase.app';
 const _u9Invited=new Set();
 
 async function u9RenderLobbyInvite(roomCode){
   const slot=document.getElementById('u9-lobby-invite-slot');
   if(!slot||!window.U9_USER)return;
-  const data=await fetch(U9_DB_URL+'/users/'+window.U9_USER.uid+'/friends.json').then(r=>r.json()).catch(()=>null);
+  const data=await u9Get('users/'+window.U9_USER.uid+'/friends');
   if(!data||typeof data!=='object'||!Object.keys(data).length){
     slot.innerHTML='<div style="font-size:11px;color:#475569;padding:4px 0">Aucun ami pour l\'instant</div>';
     return;
@@ -4311,7 +4336,7 @@ async function u9InviteFriend(uid,pseudo,roomCode){
   const btn=document.getElementById('u9-inv-'+uid);
   if(btn){btn.textContent='...';btn.disabled=true;}
   try{
-    const token=await fetch(U9_DB_URL+'/users/'+uid+'/fcmToken.json').then(r=>r.json());
+    const token=await u9Get('users/'+uid+'/fcmToken');
     if(!token){alert(pseudo+" n'a pas activé les notifications.");if(btn){btn.textContent='Inviter';btn.disabled=false;}return;}
     const workerUrl=window.APP_CONFIG?.FCM_WORKER_URL||'';
     if(workerUrl)await fetch(workerUrl,{method:'POST',headers:{'Content-Type':'application/json'},
@@ -4343,10 +4368,9 @@ function u9ShowDebug(){
   logs.push('APP_CONFIG: '+(window.APP_CONFIG?JSON.stringify({KEY:window.APP_CONFIG.FIREBASE_KEY?.slice(0,10)+'…',WORKER:window.APP_CONFIG.FCM_WORKER_URL}):'MANQUANT'));
   logs.push('Slot: '+(document.getElementById('u9-lobby-invite-slot')?'TROUVÉ':'ABSENT'));
   logs.push('CurrentRoom: '+(window._u9CurrentRoom||'VIDE'));
-  const dbUrl=U9_DB_URL;
   if(window.U9_USER){
-    fetch(dbUrl+'/users/'+window.U9_USER.uid+'/friends.json')
-      .then(r=>r.json()).then(d=>{
+    u9Get('users/'+window.U9_USER.uid+'/friends')
+      .then(d=>{
         logs.push('Amis Firebase: '+(d?JSON.stringify(Object.keys(d)):'VIDE/NULL'));
         alert(logs.join('\n'));
       }).catch(e=>{logs.push('Erreur Firebase: '+e.message);alert(logs.join('\n'));});
