@@ -129,6 +129,9 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        // Fond du jeu dès le départ : pas de flash blanc au lancement
+        webView.setBackgroundColor(android.graphics.Color.parseColor("#0b1220"))
+
         layout.addView(webView)
         layout.addView(adView)
         setContentView(layout)
