@@ -120,8 +120,8 @@
   function watchGameOver() {
     if (!isIOS()) return;
     var observer = new MutationObserver(function () {
-      var txt = document.body ? document.body.innerText : "";
-      var over = txt.indexOf("Partie terminée") !== -1;
+      // (lire innerText ici forçait un recalcul complet de la page à chaque changement)
+      var over = !!document.querySelector("[data-u9-gameover]");
       if (over && !gameOverShown) {
         gameOverShown = true;
         window.U9_showInterstitial();

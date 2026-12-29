@@ -14,12 +14,9 @@
   <script src="config.js"></script>
   <style>
 /* ══ AUTH OVERLAY ══ */
-#u9-auth-overlay{position:fixed;inset:0;z-index:9000;background:linear-gradient(160deg,#0f172a,#1e1b4b);
+#u9-auth-overlay{position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 0,#1c2c4a 0,#0b1220 65%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;gap:1.2rem}
 #u9-auth-overlay.hidden{display:none}
-.u9-logo{font-size:3.5rem;font-weight:900;color:#e8c84a;letter-spacing:-.02em;
-  text-shadow:0 0 30px rgba(232,200,74,.4);animation:u9float 3s ease-in-out infinite}
-@keyframes u9float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .u9-tagline{font-size:.85rem;color:rgba(255,255,255,.4);letter-spacing:.1em}
 .u9-box{background:rgba(255,255,255,.05);border:1px solid rgba(232,200,74,.2);border-radius:20px;
   padding:1.5rem;width:100%;max-width:360px;display:flex;flex-direction:column;gap:.85rem}
@@ -43,7 +40,7 @@
 /* ══ PROFILE BADGE ══ */
 #u9-profile-badge{position:fixed;top:.7rem;right:.7rem;z-index:8000;display:none;
   align-items:center;gap:.4rem;background:rgba(15,23,42,.85);border:1px solid rgba(232,200,74,.25);
-  border-radius:20px;padding:.3rem .7rem .3rem .4rem;cursor:pointer;backdrop-filter:blur(6px)}
+  border-radius:20px;padding:.3rem .7rem .3rem .4rem;cursor:pointer}
 #u9-profile-badge .av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;
   justify-content:center;font-size:.72rem;font-weight:800}
 #u9-profile-badge .nm{font-size:.75rem;color:rgba(255,255,255,.7);font-weight:600}
@@ -51,10 +48,10 @@
 /* ══ FRIENDS BTN ══ */
 #u9-friends-btn{position:fixed;top:.7rem;left:.7rem;z-index:8000;display:none;
   background:rgba(15,23,42,.85);border:1px solid rgba(232,200,74,.25);border-radius:20px;
-  padding:.35rem .8rem;cursor:pointer;font-size:.75rem;color:#e8c84a;backdrop-filter:blur(6px);font-weight:600}
+  padding:.35rem .8rem;cursor:pointer;font-size:.75rem;color:#e8c84a;font-weight:600}
 #u9-leaderboard-btn{position:fixed;top:2.9rem;left:.7rem;z-index:8000;display:none;
   background:rgba(15,23,42,.85);border:1px solid rgba(232,200,74,.25);border-radius:20px;
-  padding:.35rem .8rem;cursor:pointer;font-size:.75rem;color:#e8c84a;backdrop-filter:blur(6px);font-weight:600}
+  padding:.35rem .8rem;cursor:pointer;font-size:.75rem;color:#e8c84a;font-weight:600}
 #u9-leaderboard-modal{position:fixed;inset:0;z-index:8600;background:rgba(0,0,0,.8);
   display:none;align-items:center;justify-content:center;padding:1.2rem}
 #u9-leaderboard-modal.show{display:flex}
@@ -72,7 +69,7 @@ body.u9-playing #u9-profile-badge{display:none !important}
 /* ══ COLOR BTN & MODAL ══ */
 #u9-color-btn{position:fixed;bottom:calc(.9rem + var(--u9-ad-h, 0px));right:.7rem;z-index:8000;
   background:rgba(15,23,42,.85);border:1px solid rgba(232,200,74,.25);border-radius:20px;
-  padding:.35rem .7rem;cursor:pointer;font-size:.85rem;color:#e8c84a;backdrop-filter:blur(6px)}
+  padding:.35rem .7rem;cursor:pointer;font-size:.85rem;color:#e8c84a}
 #u9-color-modal{position:fixed;inset:0;z-index:8600;background:rgba(0,0,0,.8);
   display:none;align-items:center;justify-content:center;padding:1.2rem}
 #u9-color-modal.show{display:flex}
@@ -148,8 +145,6 @@ body.u9-playing #u9-profile-badge{display:none !important}
   color:#fff;font-size:.75rem;text-align:center;padding:.35rem;display:none;font-weight:600}
 #u9-offline.show{display:block}
   </style>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script>/**
  * @license React
  * react.production.min.js
@@ -452,24 +447,23 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 </script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html,body{height:100%;height:100dvh;overflow:hidden;background:#0f172a;}
+    html,body{height:100%;height:100dvh;overflow:hidden;background:#0b1220;}
     #root{height:100%;height:100dvh;overflow-y:auto;}
     ::-webkit-scrollbar{width:3px;height:3px;}
     ::-webkit-scrollbar-thumb{background:rgba(100,116,139,0.3);border-radius:2px;}
     *{-webkit-tap-highlight-color:transparent;}
-    button,input{font-family:system-ui,-apple-system,sans-serif;}
+    button,input{font-family:inherit;}
     input{-webkit-appearance:none;}
-    @keyframes popIn{0%{opacity:0;transform:scale(0.7);}60%{opacity:1;transform:scale(1.08);}100%{opacity:1;transform:scale(1);}}
-    @keyframes fadeOut{0%{opacity:1;}60%{opacity:1;}100%{opacity:0;}}
-    .your-turn-banner{animation:popIn 0.35s ease forwards,fadeOut 2s 0.4s ease forwards;}
   </style>
+  <link rel="stylesheet" href="u9-ui.css"/>
+  <script src="u9-fx.js"></script>
 </head>
 <body>
 <div id="u9-offline">📡 Connexion perdue</div>
 
 <!-- AUTH OVERLAY -->
 <div id="u9-auth-overlay">
-  <div class="u9-logo">U9</div>
+  <div class="u9-brand"><div>U</div><div>9</div></div>
   <div class="u9-tagline">UNDER 9 — Stratégie & Psychologie</div>
   <div class="u9-box">
     <div class="u9-tabs">
@@ -583,7 +577,20 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   <div id="root"></div>
   <script>
-    if(typeof firebase!=='undefined'){firebase.initializeApp({
+    // Firebase est chargé sans bloquer l'affichage : le mode IA n'en a pas besoin.
+    // À attendre avant tout usage en ligne ; un échec (hors-ligne) est retenté à l'appel suivant.
+    var _u9Fb=null;
+    window.u9FirebaseReady=function(){
+      if(_u9Fb)return _u9Fb;
+      function load(f){return new Promise(function(ok,ko){
+        var t=document.createElement('script');
+        t.src='https://www.gstatic.com/firebasejs/9.23.0/'+f;
+        t.onload=ok;t.onerror=function(){t.remove();ko(new Error('Firebase indisponible'));};
+        document.head.appendChild(t);
+      });}
+      _u9Fb=load('firebase-app-compat.js')
+        .then(function(){return load('firebase-database-compat.js');})
+        .then(function(){if(!firebase.apps.length)firebase.initializeApp({
     apiKey: "AIzaSyCPVnGohf_etSJYIFCSnWxjIB2RPX5rmnU",
     authDomain: "u9-game.firebaseapp.com",
     databaseURL: "https://u9-game-default-rtdb.europe-west1.firebasedatabase.app",
@@ -591,7 +598,11 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     storageBucket: "u9-game.firebasestorage.app",
     messagingSenderId: "1063280643089",
     appId: "1:1063280643089:web:209c246dbbfaa8772cb5b0"
-  });}
+  });});
+      _u9Fb.catch(function(){_u9Fb=null;});
+      return _u9Fb;
+    };
+    window.u9FirebaseReady().catch(function(){});
   </script>
   <script>
 const {
@@ -611,8 +622,8 @@ const SYM = {
   clubs: "♣",
   joker: "✦"
 };
-const GOLD = "#e8c84a",
-  GOLD2 = "#c9a227";
+const GOLD = "#e8c84a";
+
 const PC = ["#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
 const PRENOMS_AI = ["Alice", "Bruno", "Clara", "David", "Emma", "Félix", "Gaëlle", "Hugo", "Inès", "Jules"];
 // Avatars emoji des adversaires IA (stables par siège)
@@ -864,268 +875,76 @@ function soundUrgent() {
 // ══════════════════════════════════════════
 // UI
 // ══════════════════════════════════════════
+// Raccourci : hx("div", props, ...enfants)
+const hx = React.createElement;
+
 function Card({
   card,
   selected,
   onClick,
-  faceDown
+  faceDown,
+  style
 }) {
-  if (faceDown) return /*#__PURE__*/React.createElement("div", {
-    onClick: onClick,
-    style: {
-      width: 54,
-      height: 80,
-      borderRadius: 8,
-      flexShrink: 0,
-      background: "linear-gradient(145deg,#1a3a5c,#0e2440)",
-      border: "1.5px solid #2a4a6a",
-      boxShadow: "0 3px 8px rgba(0,0,0,0.5)",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      cursor: onClick ? "pointer" : "default",
-      userSelect: "none"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: GOLD,
-      opacity: 0.5,
-      fontSize: 16
-    }
-  }, "\u269C"));
-  const isJ = card.rank === "JOKER",
-    red = card.suit === "hearts" || card.suit === "diamonds";
+  if (faceDown) return hx("div", { className: "u9c back", style });
+  const isJ = card.rank === "JOKER", sym = SYM[card.suit];
   const col = window.u9SuitColor
     ? window.u9SuitColor(card)
-    : (isJ ? "#7c3aed" : red ? "#dc2626" : "#1e3a5f");
-  return /*#__PURE__*/React.createElement("div", {
-    onClick: onClick,
-    style: {
-      width: 54,
-      height: 80,
-      borderRadius: 8,
-      flexShrink: 0,
-      background: selected ? "#fefce8" : "#fff",
-      border: selected ? `2.5px solid ${GOLD}` : "1.5px solid #d1d5db",
-      boxShadow: selected ? `0 0 0 3px rgba(232,200,74,0.35),0 6px 16px rgba(0,0,0,0.5)` : "0 3px 8px rgba(0,0,0,0.4)",
-      transform: selected ? "translateY(-12px)" : "none",
-      transition: "transform 0.13s,box-shadow 0.13s",
-      display: "flex",
-      flexDirection: "column",
-      padding: 4,
-      cursor: onClick ? "pointer" : "default",
-      userSelect: "none",
-      overflow: "hidden"
-    }
-  }, isJ ? /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      color: col
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 8,
-      fontWeight: 900
-    }
-  }, (window.u9T ? window.u9T("JOKER") : "JOKER")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 22,
-      lineHeight: 1.1
-    }
-  }, "\u2726")) : /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      color: col,
-      fontWeight: 800,
-      fontSize: 11,
-      lineHeight: 1.2
-    }
-  }, card.rank, /*#__PURE__*/React.createElement("br", null), SYM[card.suit]), /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: col,
-      fontSize: 22
-    }
-  }, SYM[card.suit])), /*#__PURE__*/React.createElement("div", {
-    style: {
-      color: col,
-      fontWeight: 800,
-      fontSize: 11,
-      lineHeight: 1.2,
-      transform: "rotate(180deg)",
-      textAlign: "left"
-    }
-  }, card.rank, /*#__PURE__*/React.createElement("br", null), SYM[card.suit])));
+    : (isJ ? "#7c3aed" : card.suit === "hearts" || card.suit === "diamonds" ? "#dc2626" : "#1e3a5f");
+  const corner = cls => hx("div", { className: cls }, isJ ? sym : card.rank, !isJ && hx("div", { className: "u9c-s" }, sym));
+  return hx("div", {
+    onClick,
+    className: "u9c" + (isJ ? " joker" : "") + (selected ? " sel" : "") + (onClick ? " tap" : ""),
+    style: { color: col, ...style }
+  }, corner("u9c-tl"), hx("div", { className: "u9c-pip" }, sym),
+    isJ && hx("div", { className: "u9c-jk" }, window.u9T ? window.u9T("JOKER") : "JOKER"), corner("u9c-br"));
 }
 function Btn({
   onClick,
   disabled,
   primary,
   green,
-  outline,
+  pulse,
+  className = "",
   children,
-  style = {}
+  style
 }) {
-  let bg,
-    color,
-    border,
-    op = disabled ? 0.35 : 1;
-  if (green) {
-    bg = "#16a34a";
-    color = "#fff";
-    border = "none";
-  } else if (primary) {
-    bg = GOLD2;
-    color = "#111";
-    border = "none";
-  } else if (outline) {
-    bg = "transparent";
-    color = "#64748b";
-    border = "1px solid #334155";
-  } else {
-    bg = "#fff";
-    color = "#1e293b";
-    border = "1px solid #cbd5e1";
-  }
-  return /*#__PURE__*/React.createElement("button", {
-    onClick: !disabled && onClick ? onClick : undefined,
-    disabled: disabled,
-    style: {
-      padding: "13px 10px",
-      borderRadius: 12,
-      fontSize: 14,
-      fontWeight: 700,
-      border,
-      background: bg,
-      color,
-      opacity: op,
-      cursor: disabled ? "not-allowed" : "pointer",
-      ...style
-    }
+  return hx("button", {
+    onClick: disabled ? undefined : onClick,
+    disabled,
+    className: "u9-btn " + (green ? "green " : primary ? "gold " : "") + (pulse && !disabled ? "pulse " : "") + className,
+    style
   }, children);
+}
+function Suits() {
+  return hx("div", { className: "u9-suits", "aria-hidden": true }, ["♠", "♥", "♣", "♦"].map(s => hx("span", { key: s }, s)));
+}
+function Brand() {
+  return hx("div", { className: "u9-brand" }, hx("div", null, "U"), hx("div", null, "9"));
 }
 function RulesModal({
   onClose
 }) {
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "fixed",
-      inset: 0,
-      background: "rgba(0,0,0,0.75)",
-      zIndex: 1000,
-      display: "flex",
-      alignItems: "flex-end",
-      justifyContent: "center"
-    },
-    onClick: onClose
-  }, /*#__PURE__*/React.createElement("div", {
-    onClick: e => e.stopPropagation(),
-    style: {
-      background: "#1e293b",
-      borderRadius: "20px 20px 0 0",
-      padding: "24px 20px",
-      width: "100%",
-      maxWidth: 480,
-      maxHeight: "80vh",
-      overflowY: "auto",
-      border: "1px solid #334155",
-      paddingBottom: "max(24px,env(safe-area-inset-bottom,24px))"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      marginBottom: 18
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 18,
-      fontWeight: 800,
-      color: GOLD
-    }
-  }, "\uD83D\uDCD6 R\xE8gles du U9"), /*#__PURE__*/React.createElement("button", {
-    onClick: onClose,
-    style: {
-      background: "#334155",
-      border: "none",
-      borderRadius: 8,
-      color: "#94a3b8",
-      fontSize: 18,
-      cursor: "pointer",
-      padding: "4px 10px"
-    }
-  }, "\u2715")), [["🎯 Objectif", "Avoir une main dont la valeur totale est ≤ 9 points, puis annoncer U9 avant les autres."], ["🃏 Valeur des cartes", "As=1 · 2-10=valeur · Valet/Dame/Roi=10 · Joker=1 si total≤9, sinon 25"], ["🔄 Tour", "1. Poser une ou plusieurs cartes de même valeur.\n2. Piocher (pioche cachée ou carte visible d'avant ton tour)."], ["🎯 Annoncer U9", "Si ta main vaut ≤ 9, annonce U9 :\n• Seul ≤9 → tu gagnes, les autres comptent leurs pts\n• Quelqu'un a une main ≤ la tienne → contré, +25 pts\n• Main > 9 → erreur, +25 pts"], ["⚔️ Contre", "Automatique si ta main est ≤ à celle de l'annonceur."], ["💀 Élimination", "100 pts ou plus = éliminé. Dernier en jeu = vainqueur."], ["⏱️ Timer (multi)", "30 secondes max par tour en multijoueur."]].map(([t, tx], i) => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    style: {
-      marginBottom: 16
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 14,
-      fontWeight: 700,
-      color: "#e2e8f0",
-      marginBottom: 4
-    }
-  }, t), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 12,
-      color: "#64748b",
-      lineHeight: 1.7,
-      whiteSpace: "pre-line"
-    }
-  }, tx)))));
+  return hx("div", { className: "u9-shade", onClick: onClose },
+    hx("div", { className: "u9-sheet", onClick: e => e.stopPropagation() },
+      hx("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 } },
+        hx("span", { style: { fontSize: 18, fontWeight: 800, color: GOLD } }, "\uD83D\uDCD6 R\xE8gles du U9"),
+        hx("button", {
+          onClick: onClose,
+          style: { background: "rgba(255,255,255,.1)", border: "none", borderRadius: 10, color: "#cbd5e1", fontSize: 17, cursor: "pointer", padding: "6px 12px" }
+        }, "\u2715")),
+      [["🎯 Objectif", "Avoir une main dont la valeur totale est ≤ 9 points, puis annoncer U9 avant les autres."], ["🃏 Valeur des cartes", "As=1 · 2-10=valeur · Valet/Dame/Roi=10 · Joker=1 si total≤9, sinon 25"], ["🔄 Tour", "1. Poser une ou plusieurs cartes de même valeur.\n2. Piocher (pioche cachée ou carte visible d'avant ton tour)."], ["🎯 Annoncer U9", "Si ta main vaut ≤ 9, annonce U9 :\n• Seul ≤9 → tu gagnes, les autres comptent leurs pts\n• Quelqu'un a une main ≤ la tienne → contré, +25 pts\n• Main > 9 → erreur, +25 pts"], ["⚔️ Contre", "Automatique si ta main est ≤ à celle de l'annonceur."], ["💀 Élimination", "100 pts ou plus = éliminé. Dernier en jeu = vainqueur."], ["⏱️ Timer (multi)", "30 secondes max par tour en multijoueur."]].map(([t, tx], i) => hx("div", { key: i, style: { marginBottom: 16 } },
+        hx("div", { style: { fontSize: 14, fontWeight: 700, color: "#e2e8f0", marginBottom: 4 } }, t),
+        hx("div", { style: { fontSize: 12.5, color: "#8fa0b8", lineHeight: 1.6, whiteSpace: "pre-line" } }, tx)))));
 }
-function YourTurnBanner({
-  name
-}) {
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "fixed",
-      inset: 0,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      zIndex: 500,
-      pointerEvents: "none"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "your-turn-banner",
-    style: {
-      background: "linear-gradient(135deg,rgba(22,163,74,0.92),rgba(15,118,52,0.95))",
-      borderRadius: 20,
-      padding: "22px 40px",
-      textAlign: "center",
-      boxShadow: "0 8px 40px rgba(0,0,0,0.6),0 0 0 2px rgba(74,222,128,0.4)"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 32,
-      marginBottom: 6
-    }
-  }, "\uD83C\uDFAF"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 22,
-      fontWeight: 900,
-      color: "#fff",
-      letterSpacing: 0.5
-    }
-  }, "\xC0 toi de jouer !"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 13,
-      color: "rgba(255,255,255,0.7)",
-      marginTop: 4
-    }
-  }, name)));
+function YourTurnBanner() {
+  return hx("div", { className: "your-turn-banner" }, hx("span", null, "\uD83C\uDFAF"), hx("span", null, "\xC0 toi de jouer !"));
+}
+// Écrans de résultats : masque les boutons flottants, qui recouvriraient les scores
+function useResultLayout() {
+  useEffect(() => {
+    document.body.classList.add("u9-in-result");
+    return () => document.body.classList.remove("u9-in-result");
+  }, []);
 }
 function ResultScreen({
   roundRes,
@@ -1136,171 +955,49 @@ function ResultScreen({
   isHost,
   mode
 }) {
+  useResultLayout();
   const sit = {
-    winner: {
-      icon: "🏆",
-      label: "U9 Gagnant",
-      color: "#4ade80"
-    },
-    error: {
-      icon: "💥",
-      label: "Erreur calcul",
-      color: "#f87171"
-    },
-    countered: {
-      icon: "⚔️",
-      label: "U9 Contré",
-      color: "#f87171"
-    },
-    counter: {
-      icon: "🛡️",
-      label: "A contré",
-      color: "#60a5fa"
-    },
-    other: {
-      icon: "",
-      label: "",
-      color: "#94a3b8"
-    },
-    announcer: {
-      icon: "🎯",
-      label: "A annoncé",
-      color: GOLD
-    }
+    winner: { icon: "🏆", label: "U9 Gagnant", color: "#4ade80" },
+    error: { icon: "💥", label: "Erreur calcul", color: "#f87171" },
+    countered: { icon: "⚔️", label: "U9 Contré", color: "#f87171" },
+    counter: { icon: "🛡️", label: "A contré", color: "#60a5fa" },
+    other: { icon: "", label: "", color: "#e2e8f0" },
+    announcer: { icon: "🎯", label: "A annoncé", color: GOLD }
   };
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      minHeight: "100vh",
-      background: "#0f172a",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: "24px 18px",
-      fontFamily: "system-ui,sans-serif",
-      color: "#e2e8f0",
-      overflowY: "auto"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 40,
-      marginBottom: 8
-    }
-  }, "\uD83D\uDCCA"), /*#__PURE__*/React.createElement("h2", {
-    style: {
-      color: GOLD,
-      fontSize: 22,
-      margin: "0 0 4px",
-      fontWeight: 800
-    }
-  }, "Fin du tour"), /*#__PURE__*/React.createElement("p", {
-    style: {
-      color: "#64748b",
-      fontSize: 13,
-      marginBottom: 16
-    }
-  }, "U9 annonc\xE9 par ", /*#__PURE__*/React.createElement("strong", {
-    style: {
-      color: "#cbd5e1"
-    }
-  }, roundRes.who)), roundRes.announcerHand && roundRes.announcerHand.length > 0 && /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginBottom: 16,
-      textAlign: "center"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#475569",
-      textTransform: "uppercase",
-      letterSpacing: 1,
-      marginBottom: 8
-    }
-  }, "Main de ", roundRes.who), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 5,
-      justifyContent: "center",
-      flexWrap: "wrap"
-    }
-  }, sortHand(roundRes.announcerHand).map((c, i) => /*#__PURE__*/React.createElement(Card, {
-    key: i,
-    card: c
-  }))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 8,
-      fontSize: 13,
-      fontWeight: 700,
-      color: handValue(roundRes.announcerHand) <= 9 ? "#4ade80" : "#f87171"
-    }
-  }, "= ", handValue(roundRes.announcerHand), " pts")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: "100%",
-      maxWidth: 340,
-      marginBottom: 16
-    }
-  }, roundRes.roundGains && roundRes.roundGains.map((rg, i) => {
-    const s = sit[rg.situation] || sit.other;
-    const isElim = elim[i];
-    const name = rg.name || players[i]?.name || `J${i + 1}`;
-    return /*#__PURE__*/React.createElement("div", {
-      key: i,
-      style: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "12px 14px",
-        marginBottom: 7,
-        borderRadius: 14,
-        background: isElim ? "#1a0a0a" : rg.situation === "winner" ? "#0a1f0a" : rg.gain > 0 ? "#1a0a0a" : "#1e293b",
-        border: `1px solid ${isElim ? "#3f0f0f" : rg.situation === "winner" ? "#14532d" : rg.gain > 0 ? "#3f0f0f" : "#334155"}`
-      }
-    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 14,
-        fontWeight: 700,
-        color: s.color
-      }
-    }, s.icon, " ", name), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 11,
-        color: "#475569",
-        marginTop: 2
-      }
-    }, s.label, s.label ? " · " : "", /*#__PURE__*/React.createElement("strong", {
-      style: {
-        color: "#64748b"
-      }
-    }, "main=", rg.handVal, "pts"))), /*#__PURE__*/React.createElement("div", {
-      style: {
-        textAlign: "right"
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 20,
-        fontWeight: 900,
-        color: rg.gain > 0 ? "#f87171" : "#4ade80"
-      }
-    }, rg.gain > 0 ? `+${rg.gain}` : "0"), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 12,
-        fontWeight: 600,
-        color: scores[i] >= 80 ? "#fb923c" : "#64748b"
-      }
-    }, "\u2192 ", scores[i], " pts ", isElim ? "💀" : "")));
-  })), mode === "ai" || isHost ? /*#__PURE__*/React.createElement(Btn, {
-    primary: true,
-    onClick: onNext,
-    style: {
-      padding: "14px 40px",
-      fontSize: 15
-    }
-  }, "\uD83C\uDFB4 Nouveau tour") : /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 13,
-      color: "#475569"
-    }
-  }, "En attente de l'h\xF4te\u2026"));
+  const gains = roundRes.roundGains || [];
+  const failed = gains.find(g => g.situation === "error" || g.situation === "countered");
+  const shown = roundRes.announcerHand || [];
+  return hx("div", { className: "u9-screen" },
+    hx("div", { className: "u9-trophy" + (failed ? " boom" : "") }, failed ? sit[failed.situation].icon : "\uD83C\uDFC6"),
+    hx("h2", { style: { color: GOLD, fontSize: 23, margin: "0 0 4px", fontWeight: 800 } }, "Fin du tour"),
+    hx("p", { style: { color: "#8fa0b8", fontSize: 13, marginBottom: 14 } }, "U9 annonc\xE9 par ",
+      hx("strong", { style: { color: "#e2e8f0" } }, roundRes.who)),
+    shown.length > 0 && hx("div", { style: { marginBottom: 16, textAlign: "center" } },
+      hx("div", { className: "u9-reveal" }, sortHand(shown).map((c, i) => hx(Card, { key: c.id, card: c, style: { "--i": i } }))),
+      hx("div", {
+        style: { marginTop: 9, fontSize: 14, fontWeight: 800, color: handValue(shown) <= 9 ? "#4ade80" : "#f87171" }
+      }, "= ", handValue(shown), " pts")),
+    hx("div", { className: "u9-rows" }, gains.map((rg, i) => {
+      const s = sit[rg.situation] || sit.other;
+      const name = rg.name || players[i]?.name || `J${i + 1}`;
+      const before = scores[i] - rg.gain;
+      return hx("div", {
+        key: i,
+        className: "u9-line" + (rg.situation === "winner" ? " good" : elim[i] || rg.gain > 0 ? " bad" : ""),
+        style: { "--i": i, "--p0": Math.min(1, before / 100), "--p": Math.min(1, scores[i] / 100) }
+      }, hx("div", null,
+          hx("div", { style: { fontSize: 14, fontWeight: 700, color: s.color } }, s.icon, " ", name),
+          hx("div", { style: { fontSize: 11, color: "#8fa0b8", marginTop: 2 } }, s.label, s.label ? " · " : "",
+            hx("strong", null, "main=", rg.handVal, "pts"))),
+        hx("div", { style: { textAlign: "right" } },
+          hx("div", { style: { fontSize: 20, fontWeight: 900, color: rg.gain > 0 ? "#f87171" : "#4ade80" } }, rg.gain > 0 ? `+${rg.gain}` : "0"),
+          hx("div", { style: { fontSize: 12, fontWeight: 600, color: scores[i] >= 80 ? "#fb923c" : "#8fa0b8" } },
+            "\u2192 ", hx(U9Count, { from: before, to: scores[i], delay: 700 }), " pts ", elim[i] ? "💀" : "")),
+        hx("div", { className: "bar", style: { background: scores[i] >= 80 ? "#ef4444" : scores[i] >= 50 ? "#fb923c" : "#22c55e" } }));
+    })),
+    mode === "ai" || isHost
+      ? hx(Btn, { primary: true, onClick: onNext, style: { padding: "14px 40px" } }, "\uD83C\uDFB4 Nouveau tour")
+      : hx("div", { style: { fontSize: 13, color: "#8fa0b8" } }, "En attente de l'h\xF4te\u2026"));
 }
 function GameOverScreen({
   scores,
@@ -1311,6 +1008,8 @@ function GameOverScreen({
   isHost,
   mode
 }) {
+  useResultLayout();
+  useEffect(() => u9Confetti(), []);
   const sorted = players.map((p, i) => ({
     name: p.name || p,
     sc: scores[i],
@@ -1318,85 +1017,34 @@ function GameOverScreen({
   })).sort((a, b) => a.sc - b.sc);
   const medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣"];
   const winner = sorted.find(p => !p.el);
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      minHeight: "100vh",
-      background: "#0f172a",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: 28,
-      fontFamily: "system-ui,sans-serif",
-      color: "#e2e8f0"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 60,
-      marginBottom: 8
-    }
-  }, "\uD83C\uDFC6"), /*#__PURE__*/React.createElement("h2", {
-    style: {
-      color: GOLD,
-      fontSize: 26,
-      margin: "0 0 4px",
-      fontWeight: 800
-    }
-  }, "Partie termin\xE9e !"), winner && /*#__PURE__*/React.createElement("p", {
-    style: {
-      color: "#94a3b8",
-      marginBottom: 28,
-      fontSize: 14
-    }
-  }, winner.name, " remporte la victoire !"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: "100%",
-      maxWidth: 320,
-      marginBottom: 28
-    }
-  }, sorted.map((p, i) => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    style: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      padding: "13px 18px",
-      marginBottom: 8,
-      borderRadius: 14,
-      background: i === 0 ? "rgba(232,200,74,0.1)" : "#1e293b",
-      border: `1px solid ${i === 0 ? GOLD2 : "#334155"}`
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 15
-    }
-  }, medals[i], " ", p.name), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontWeight: 800,
-      fontSize: 16,
-      color: p.el ? "#f87171" : GOLD
-    }
-  }, p.sc, " pts ", p.el ? "💀" : "")))), (mode === "ai" || isHost) && /*#__PURE__*/React.createElement(Btn, {
-    primary: true,
-    onClick: onRestart,
-    style: {
-      padding: "15px 36px",
-      fontSize: 15
-    }
-  }, "\uD83D\uDD04 Nouvelle partie"), /*#__PURE__*/React.createElement("button", {
-    onClick: onMenu,
-    style: {
-      marginTop: 14,
-      padding: "12px 30px",
-      fontSize: 14,
-      fontWeight: 700,
-      background: "rgba(255,255,255,0.08)",
-      border: "1px solid rgba(255,255,255,0.15)",
-      borderRadius: 12,
-      color: "#cbd5e1",
-      cursor: "pointer"
-    }
-  }, "\uD83C\uDFE0 Retour au menu"));
+  // data-u9-gameover : repère utilisé par admob-ios.js
+  return hx("div", { className: "u9-screen", "data-u9-gameover": "" },
+    hx("div", { className: "u9-trophy" }, "\uD83C\uDFC6"),
+    hx("h2", { style: { color: GOLD, fontSize: 27, margin: "0 0 4px", fontWeight: 800 } }, "Partie termin\xE9e !"),
+    winner && hx("p", { style: { color: "#cbd5e1", marginBottom: 24, fontSize: 14 } }, winner.name, " remporte la victoire !"),
+    hx("div", { className: "u9-rows" }, sorted.map((p, i) => hx("div", {
+      key: i,
+      className: "u9-line" + (i === 0 ? " first" : ""),
+      style: { "--i": i }
+    }, hx("span", { style: { fontSize: 15, fontWeight: 600 } }, medals[i], " ", p.name),
+      hx("span", { style: { fontWeight: 800, fontSize: 16, color: p.el ? "#f87171" : GOLD } }, p.sc, " pts ", p.el ? "💀" : "")))),
+    (mode === "ai" || isHost) && hx(Btn, { primary: true, onClick: onRestart, style: { padding: "15px 36px" } }, "\uD83D\uDD04 Nouvelle partie"),
+    hx(Btn, { onClick: onMenu, style: { marginTop: 14, padding: "12px 30px", fontSize: 14 } }, "\uD83C\uDFE0 Retour au menu"));
+}
+// Un adversaire autour du tapis
+function Seat({
+  p,
+  timerInfo
+}) {
+  return hx("div", {
+    className: "u9-seat" + (p.isCurrent ? " on" : "") + (p.elim ? " out" : ""),
+    "data-seat": p.seat,
+    style: { "--pc": p.elim ? "#ef4444" : p.color }
+  }, p.isCurrent && hx("div", { className: "tag" }, hx("span", null, "JOUE"), timerInfo && hx("span", null, " ", timerInfo.remaining, "s")),
+    hx("div", { className: "u9-av" }, p.avatar || (p.name || "?")[0].toUpperCase()),
+    hx("div", { className: "sc", style: { color: p.score >= 80 ? "#f87171" : p.score >= 50 ? "#fb923c" : "#fff" } }, p.score),
+    hx("div", { className: "nm" }, p.elim ? "💀 " : "", p.name),
+    hx("div", { className: "u9-minis" }, Array.from({ length: p.cardCount }).map((_, j) => hx("i", { key: j }))));
 }
 function GameBoard({
   myName,
@@ -1410,12 +1058,11 @@ function GameBoard({
   selLen,
   inDraw,
   prevD,
-  topD,
   isMyTurn,
   curName,
   curColor,
   others,
-  deck,
+  snap,
   log,
   hand,
   sel,
@@ -1429,483 +1076,79 @@ function GameBoard({
   timerInfo,
   onQuit
 }) {
-  const logEnd = useRef(null);
-  useEffect(() => {
-    logEnd.current?.scrollIntoView({
-      behavior: "smooth"
-    });
-  }, [log]);
-  const tableCard = inDraw && prevD ? prevD : topD;
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      height: "100vh",
-      background: "#e8f0e0",
-      fontFamily: "system-ui,sans-serif",
-      color: "#1e293b",
-      display: "flex",
-      flexDirection: "column",
-      overflow: "hidden"
-    }
-  }, showRules && /*#__PURE__*/React.createElement(RulesModal, {
-    onClose: () => setShowRules(false)
-  }), showYourTurn && /*#__PURE__*/React.createElement(YourTurnBanner, {
-    name: myName
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      paddingTop: "max(8px,env(safe-area-inset-top,8px))",
-      paddingBottom: 8,
-      paddingLeft: 14,
-      paddingRight: 14,
-      flexShrink: 0,
-      background: "#1a2535",
-      borderBottom: `3px solid ${myColor}`
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 8
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: GOLD,
-      fontWeight: 900,
-      fontSize: 20,
-      letterSpacing: 3
-    }
-  }, "U9"), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShowRules(true),
-    style: {
-      background: "rgba(255,255,255,0.08)",
-      border: "1px solid rgba(255,255,255,0.12)",
-      borderRadius: 8,
-      color: "#64748b",
-      fontSize: 12,
-      cursor: "pointer",
-      padding: "3px 7px"
-    }
-  }, "\uD83D\uDCD6"), /*#__PURE__*/React.createElement("button", {
-    onClick: () => { if (onQuit && window.confirm(window.u9T ? window.u9T("Quitter la partie et revenir au menu ?") : "Quitter la partie et revenir au menu ?")) onQuit(); },
-    style: {
-      background: "rgba(239,68,68,0.15)",
-      border: "1px solid rgba(239,68,68,0.3)",
-      borderRadius: 8,
-      color: "#fca5a5",
-      fontSize: 12,
-      cursor: "pointer",
-      padding: "3px 8px"
-    }
-  }, "\u2715 Quitter")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 8,
-      background: "rgba(255,255,255,0.08)",
-      borderRadius: 20,
-      padding: "4px 14px",
-      border: `1px solid ${myColor}55`
-    }
-  }, u9AvatarNode(myAvatar, myColor, 8), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 13,
-      color: "#e2e8f0",
-      fontWeight: 700
-    }
-  }, myName), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 16,
-      fontWeight: 900,
-      color: myScore >= 80 ? "#f87171" : myScore >= 50 ? "#fb923c" : "#94a3b8"
-    }
-  }, myScore, " " + (window.u9T ? window.u9T("pts") : "pts"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 5,
-      background: hv <= 9 ? "rgba(22,163,74,0.2)" : "rgba(255,255,255,0.07)",
-      borderRadius: 20,
-      padding: "4px 12px",
-      border: `1.5px solid ${hv <= 9 ? "#16a34a" : "rgba(255,255,255,0.15)"}`
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 11,
-      color: hv <= 9 ? "#4ade80" : "#64748b"
-    }
-  }, "Main"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 20,
-      fontWeight: 900,
-      color: hv <= 9 ? "#4ade80" : hv >= 80 ? "#f87171" : "#e2e8f0"
-    }
-  }, hv), hv <= 9 && /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 11,
-      color: "#4ade80"
-    }
-  }, "\u2713"))), timerInfo && /*#__PURE__*/React.createElement("div", {
-    style: {
-      height: 4,
-      background: "#0f172a",
-      flexShrink: 0
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      height: "100%",
-      width: `${isMyTurn ? timerInfo.pct : 100}%`,
-      background: isMyTurn ? timerInfo.color : "#1e293b",
-      transition: "width 0.5s linear,background 0.5s"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      minHeight: 0,
-      display: "flex",
-      flexDirection: "column",
-      background: "radial-gradient(ellipse at 50% 40%, #2d6a4f 0%, #1b4332 60%, #0d2b1a 100%)",
-      position: "relative",
-      overflow: "hidden"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "absolute",
-      inset: "8px 6px",
-      borderRadius: "50%",
-      border: "3px solid rgba(255,255,255,0.07)",
-      pointerEvents: "none"
-    }
-  }), timerInfo && isMyTurn && /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "absolute",
-      top: 10,
-      right: 12,
-      background: `${timerInfo.color}22`,
-      border: `1.5px solid ${timerInfo.color}`,
-      borderRadius: 20,
-      padding: "3px 12px",
-      fontSize: 14,
-      fontWeight: 800,
-      color: timerInfo.color,
-      zIndex: 10
-    }
-  }, "\u23F1 ", timerInfo.remaining, "s"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      justifyContent: "space-around",
-      alignItems: "flex-start",
-      padding: "12px 8px 4px",
-      gap: 4,
-      flexShrink: 0,
-      flexWrap: "wrap"
-    }
-  }, others.map((p, i) => {
-    const isActive = p.isCurrent;
-    return /*#__PURE__*/React.createElement("div", {
-      key: i,
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        padding: "6px 8px",
-        borderRadius: 14,
-        minWidth: 60,
-        flex: 1,
-        maxWidth: 95,
-        background: isActive ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.1)",
-        border: `2px solid ${p.elim ? "#ef4444" : p.color + (isActive ? "bb" : "44")}`,
-        opacity: p.elim ? 0.5 : 1,
-        boxShadow: isActive ? `0 0 14px ${p.color}55` : "none",
-        transition: "all 0.2s",
-        position: "relative"
-      }
-    }, isActive && /*#__PURE__*/React.createElement("div", {
-      style: {
-        position: "absolute",
-        top: -11,
-        left: "50%",
-        transform: "translateX(-50%)",
-        background: p.color,
-        color: "#fff",
-        fontSize: 8,
-        fontWeight: 800,
-        padding: "1px 6px",
-        borderRadius: 6,
-        whiteSpace: "nowrap"
-      }
-    }, "JOUE"), isActive && timerInfo && !isMyTurn && /*#__PURE__*/React.createElement("div", {
-      style: {
-        position: "absolute",
-        top: -11,
-        right: -4,
-        background: "#0f172a",
-        border: `1px solid ${timerInfo.color}`,
-        color: timerInfo.color,
-        fontSize: 8,
-        fontWeight: 800,
-        padding: "1px 5px",
-        borderRadius: 6
-      }
-    }, timerInfo.remaining, "s"), /*#__PURE__*/React.createElement("div", {
-      style: {
-        marginBottom: 3
-      }
-    }, u9AvatarNode(p.avatar, p.color, 8)), /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontSize: 10,
-        fontWeight: 700,
-        color: p.elim ? "#f87171" : "#fff",
-        textAlign: "center",
-        marginBottom: 3
-      }
-    }, p.elim ? "💀 " : "", p.name), /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: "flex",
-        gap: 2,
-        marginBottom: 3
-      }
-    }, Array.from({
-      length: Math.min(p.cardCount, 6)
-    }).map((_, j) => /*#__PURE__*/React.createElement("div", {
-      key: j,
-      style: {
-        width: 8,
-        height: 12,
-        borderRadius: 2,
-        background: "linear-gradient(135deg,#1a3a5c,#0e2440)",
-        border: "1px solid #2a4a6a"
-      }
-    })), p.cardCount > 6 && /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontSize: 7,
-        color: "rgba(255,255,255,0.4)",
-        alignSelf: "center"
-      }
-    }, "+", p.cardCount - 6)), /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: "flex",
-        gap: 4,
-        alignItems: "baseline"
-      }
-    }, /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontSize: 9,
-        color: "rgba(255,255,255,0.4)"
-      }
-    }, p.cardCount, "\uD83C\uDCCF"), /*#__PURE__*/React.createElement("span", {
-      style: {
-        fontSize: 12,
-        fontWeight: 800,
-        color: p.score >= 80 ? "#f87171" : p.score >= 50 ? "#fb923c" : "rgba(255,255,255,0.7)"
-      }
-    }, p.score)));
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      gap: 22,
-      flex: 1
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      gap: 5
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 10,
-      fontWeight: 700,
-      textTransform: "uppercase",
-      letterSpacing: 1,
-      color: inDraw && prevD ? GOLD : "rgba(255,255,255,0.5)"
-    }
-  }, inDraw && prevD ? "Reprendre" : "Défausse"), tableCard ? /*#__PURE__*/React.createElement("div", {
-    onClick: inDraw && prevD ? () => onDraw(true) : undefined,
-    style: {
-      cursor: inDraw && prevD ? "pointer" : "default",
-      filter: inDraw && prevD ? `drop-shadow(0 0 12px ${GOLD})` : "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-      transition: "filter 0.2s"
-    }
-  }, /*#__PURE__*/React.createElement(Card, {
-    card: tableCard
-  })) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 54,
-      height: 80,
-      borderRadius: 8,
-      border: "2px dashed rgba(255,255,255,0.2)",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      fontSize: 9,
-      color: "rgba(255,255,255,0.3)"
-    }
-  }, "vide")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      gap: 5
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 10,
-      fontWeight: 700,
-      textTransform: "uppercase",
-      letterSpacing: 1,
-      color: "rgba(255,255,255,0.5)"
-    }
-  }, "Pioche"), /*#__PURE__*/React.createElement("div", {
-    onClick: inDraw ? () => onDraw(false) : undefined,
-    style: {
-      cursor: inDraw ? "pointer" : "default",
-      filter: inDraw ? `drop-shadow(0 0 12px ${GOLD})` : "drop-shadow(0 3px 6px rgba(0,0,0,0.4))",
-      opacity: deck === 0 ? 0.25 : 1,
-      transition: "filter 0.2s"
-    }
-  }, /*#__PURE__*/React.createElement(Card, {
-    card: {
-      id: -1,
-      suit: "spades",
-      rank: "A"
-    },
-    faceDown: true
-  })), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 11,
-      color: "rgba(255,255,255,0.5)",
-      fontWeight: 700
-    }
-  }, deck, " cartes"))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "4px 14px 6px",
-      maxHeight: 50,
-      overflowY: "auto",
-      flexShrink: 0
-    }
-  }, log.slice(-4).map((msg, i, a) => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    style: {
-      fontSize: 11,
-      lineHeight: 1.7,
-      color: i === a.length - 1 ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.25)"
-    }
-  }, msg)), /*#__PURE__*/React.createElement("div", {
-    ref: logEnd
-  }))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "8px 10px 6px",
-      background: "#f1f5f9",
-      flexShrink: 0,
-      borderTop: `3px solid ${myColor}`,
-      height: 106,
-      display: "flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 6,
-      overflowX: "auto",
-      width: "100%",
-      justifyContent: hand.length <= 6 ? "center" : "flex-start",
-      paddingBottom: 4,
-      paddingLeft: 4,
-      paddingRight: 4
-    }
-  }, hand.map(c => /*#__PURE__*/React.createElement(Card, {
-    key: c.id,
-    card: c,
-    selected: sel.includes(c.id),
-    onClick: inSelect ? () => toggleCard(c.id) : undefined
-  })))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      padding: "10px 12px",
-      paddingBottom: "calc(max(12px,env(safe-area-inset-bottom,12px)) + var(--u9-ad-h, 0px))",
-      background: "#e2e8f0",
-      flexShrink: 0,
-      borderTop: "1px solid #cbd5e1"
-    }
-  }, inSelect && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 10
-    }
-  }, /*#__PURE__*/React.createElement(Btn, {
-    green: true,
-    disabled: !canU9,
-    onClick: onU9,
-    style: {
-      flex: 1,
-      fontSize: 14
-    }
-  }, "\uD83C\uDFAF U9 !"), /*#__PURE__*/React.createElement(Btn, {
-    primary: true,
-    disabled: !selOk,
-    onClick: onPlay,
-    style: {
-      flex: 1,
-      fontSize: 14
-    }
-  }, "Poser ", selLen > 0 ? `(${selLen})` : "")), selLen === 0 && /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: "center",
-      fontSize: 11,
-      color: "#64748b",
-      marginTop: 7
-    }
-  }, "Touche des cartes de m\xEAme valeur pour les s\xE9lectionner"), selLen > 0 && !selOk && /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: "center",
-      fontSize: 11,
-      color: "#dc2626",
-      marginTop: 7
-    }
-  }, "\u26A0\uFE0F Les cartes doivent avoir la m\xEAme valeur")), inDraw && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: "center",
-      fontSize: 12,
-      color: "#92400e",
-      marginBottom: 10,
-      fontWeight: 700
-    }
-  }, "Choisissez o\xF9 piocher"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 10
-    }
-  }, /*#__PURE__*/React.createElement(Btn, {
-    disabled: !prevD,
-    onClick: prevD ? () => onDraw(true) : undefined,
-    style: {
-      flex: 1,
-      fontSize: 13
-    }
-  }, "\uD83D\uDCE4 D\xE9fausse", prevD ? ` (${prevD.rank}${prevD.suit === "joker" ? "✦" : SYM[prevD.suit]})` : ""), /*#__PURE__*/React.createElement(Btn, {
-    onClick: () => onDraw(false),
-    style: {
-      flex: 1,
-      fontSize: 13
-    }
-  }, "\uD83C\uDFB4 Pioche (", deck, ")"))), !isMyTurn && /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: "center",
-      fontSize: 13,
-      color: "#475569",
-      padding: "8px 0",
-      fontWeight: 600
-    }
-  }, "\u23F3 Tour de ", /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: curColor,
-      fontWeight: 800
-    }
-  }, curName), "\u2026")));
+  const { discard, deck } = snap;
+  // Pendant ma pioche, la carte reprenable reste sur la pile et mes cartes posées sont écartées à côté
+  const takeable = inDraw && prevD;
+  const pileIdx = takeable ? Math.max(0, discard.findIndex(c => c.id === prevD.id)) : 0;
+  const top = takeable ? prevD : discard[0], under = discard[pileIdx + 1];
+  const peek = discard.slice(0, pileIdx).slice(0, 4);
+  const mid = (hand.length - 1) / 2;
+  const wait = !inSelect && !inDraw;
+  return hx(U9Motion, { snap },
+    hx("div", { className: "u9-top" },
+      hx("button", {
+        className: "quit",
+        onClick: () => { if (onQuit && window.confirm(window.u9T ? window.u9T("Quitter la partie et revenir au menu ?") : "Quitter la partie et revenir au menu ?")) onQuit(); }
+      }, "\u2715 Quitter"),
+      hx("button", { onClick: () => setShowRules(true) }, "\uD83D\uDCD6"),
+      hx("div", { className: "u9-chip me", style: { borderColor: myColor } }, u9AvatarNode(myAvatar, myColor, 8),
+        hx("span", { className: "nm" }, myName),
+        hx("span", { style: { fontWeight: 900, color: myScore >= 80 ? "#f87171" : myScore >= 50 ? "#fb923c" : "#cbd5e1" } },
+          myScore, " " + (window.u9T ? window.u9T("pts") : "pts"))),
+      hx("div", { className: "u9-chip" + (hv <= 9 ? " ok" : "") }, hx("span", { className: "lbl" }, "Main"),
+        hx("span", { key: hv, className: "u9-bump" }, hv))),
+    timerInfo && hx("div", { className: "u9-timer" }, hx("div", {
+      key: isMyTurn ? "me" : "other",
+      style: { transform: `scaleX(${timerInfo.pct / 100})`, background: isMyTurn ? timerInfo.color : "#475569" }
+    })),
+    hx("div", { className: "u9-felt" },
+      timerInfo && isMyTurn && hx("div", { className: "u9-clock", style: { color: timerInfo.color } }, "\u23F1 ", timerInfo.remaining, "s"),
+      hx("div", { className: "u9-seats" }, others.map(p => hx(Seat, { key: p.seat, p, timerInfo: isMyTurn ? null : timerInfo }))),
+      hx("div", { className: "u9-mid" },
+        hx("div", { className: "u9-stack" + (takeable ? " on" : "") },
+          hx("span", null, takeable ? "Reprendre" : "D\xE9fausse"),
+          hx("div", {
+            className: "u9-spot" + (takeable ? " u9-glow" : ""),
+            "data-pile": "",
+            onClick: takeable ? () => onDraw(true) : undefined
+          }, !top && hx("div", { className: "void" }, "vide"),
+            under && hx("div", { key: "u" + under.id, className: "under" }, hx(Card, { card: under })),
+            peek.map((c, i) => hx("div", {
+              key: c.id, className: "u9-peek", "data-cid": c.id, "data-rot": -8, style: { "--k": i, zIndex: 4 - i }
+            }, hx("div", { className: "fan" }, hx(Card, { card: c })))),
+            top && hx("div", { key: "t" + top.id, "data-cid": top.id, style: { zIndex: 5 } }, hx(Card, { card: top })))),
+        hx("div", { className: "u9-stack" + (inDraw ? " on" : "") },
+          hx("span", null, "Pioche"),
+          hx("div", {
+            className: "u9-spot u9-deck" + (inDraw ? " u9-glow" : "") + (deck === 0 ? " empty" : ""),
+            "data-deck": "",
+            onClick: inDraw ? () => onDraw(false) : undefined
+          }, hx(Card, { faceDown: true })))),
+      hx("div", { className: "u9-log" }, log.slice(-3).map((msg, i, a) => hx("div", {
+        key: i === a.length - 1 ? "last" + log.length + msg : i
+      }, msg)))),
+    hx("div", { className: "u9-hand", style: { borderColor: myColor, "--n": Math.max(2, hand.length) } },
+      hand.map((c, i) => hx("div", { key: c.id, "data-cid": c.id, "data-rot": (i - mid) * 2 },
+        hx("div", { className: "fan", style: { transform: `translateY(${(i - mid) * (i - mid)}px) rotate(${(i - mid) * 2}deg)` } },
+          hx(Card, { card: c, selected: sel.includes(c.id), onClick: inSelect ? () => toggleCard(c.id) : undefined }))))),
+    // Hauteur fixe : la table ne bouge pas quand la phase change
+    hx("div", { className: "u9-act" },
+      inSelect && hx("div", { key: "select" },
+        selLen > 0 && !selOk
+          ? hx("div", { key: "bad", className: "u9-hint bad" }, "\u26A0\uFE0F Les cartes doivent avoir la m\xEAme valeur")
+          : hx("div", { key: "tip", className: "u9-hint", style: { visibility: selLen ? "hidden" : "visible" } }, "Touche des cartes de m\xEAme valeur pour les s\xE9lectionner"),
+        hx("div", { className: "u9-row" },
+          hx(Btn, { green: true, pulse: true, disabled: !canU9, onClick: onU9 }, "\uD83C\uDFAF U9 !"),
+          hx(Btn, { primary: true, disabled: !selOk, onClick: onPlay }, "Poser ", selLen > 0 ? `(${selLen})` : ""))),
+      inDraw && hx("div", { key: "draw" },
+        hx("div", { className: "u9-hint go" }, "Choisissez o\xF9 piocher"),
+        hx("div", { className: "u9-row" },
+          hx(Btn, { disabled: !prevD, onClick: () => onDraw(true) }, "\uD83D\uDCE4 D\xE9fausse", prevD ? ` (${prevD.rank === "JOKER" ? "" : prevD.rank}${SYM[prevD.suit]})` : ""),
+          hx(Btn, { onClick: () => onDraw(false) }, "\uD83C\uDFB4 Pioche (", deck, ")"))),
+      wait && hx("div", { key: "wait", className: "u9-wait" }, "\u23F3 Tour de ",
+        hx("span", { style: { color: curColor, fontWeight: 800 } }, curName), "\u2026")),
+    showYourTurn && inSelect && hx(YourTurnBanner),
+    showRules && hx(RulesModal, { onClose: () => setShowRules(false) }));
 }
 
 // ══════════════════════════════════════════
@@ -1959,6 +1202,7 @@ function AIGame({
   const timerRef = useRef(null);
   const wasMyTurn = useRef(false);
   const roundStarterRef = useRef(0);
+  const justDealt = useRef(true); // laisse finir la distribution avant le 1er coup de l'IA
   useEffect(() => {
     gRef.current = game;
   }, [game]);
@@ -1984,7 +1228,7 @@ function AIGame({
   useEffect(() => {
     if (screen !== "game" || !game) return;
     const pi = game.current;
-    if (pi === 0) return;
+    if (pi === 0) { justDealt.current = false; return; }
     if (game.elim[pi]) {
       setGame(g => ({
         ...g,
@@ -1998,6 +1242,8 @@ function AIGame({
     if (keyRef.current === key) return;
     keyRef.current = key;
     if (timerRef.current) clearTimeout(timerRef.current);
+    const dealing = justDealt.current ? 600 : 0;
+    justDealt.current = false;
     timerRef.current = setTimeout(() => {
       const g = gRef.current;
       if (!g || g.current === 0) return;
@@ -2124,7 +1370,7 @@ function AIGame({
       ng.phase = "select";
       if (next === 0 && !ng.elim[0]) addLog("🎮 À toi de jouer !");
       setGame(ng);
-    }, 700 + Math.random() * 500);
+    }, dealing + 750 + Math.random() * 450);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
@@ -2240,6 +1486,7 @@ function AIGame({
     let tries = 0;
     while (newG.elim[nextStarter] && tries < n) { nextStarter = (nextStarter + 1) % n; tries++; }
     roundStarterRef.current = nextStarter;
+    justDealt.current = true;
     newG.current = nextStarter;
     const deal = dealLocal(newG.players);
     setGame({
@@ -2282,6 +1529,7 @@ function AIGame({
   const selCards = hand.filter(c => sel.includes(c.id));
   const selOk = sel.length > 0 && isValidPlay(selCards);
   const others = game.players.slice(1).map((p, i) => ({
+    seat: i + 1,
     name: p.name,
     avatar: p.avatar,
     color: PC[(i + 1) % 8],
@@ -2302,12 +1550,16 @@ function AIGame({
     selLen: sel.length,
     inDraw: inDraw,
     prevD: game.prevDiscard,
-    topD: game.discard[0],
     isMyTurn: isMyTurn,
     curName: game.players[game.current]?.name,
     curColor: PC[game.current % 8],
     others: others,
-    deck: game.deck.length,
+    snap: {
+      me: 0,
+      seats: game.players.map(p => p.hand),
+      discard: game.discard,
+      deck: game.deck.length
+    },
     log: log,
     hand: hand,
     sel: sel,
@@ -2518,6 +1770,7 @@ function MultiGame({
     setError("");
     setBusy(true);
     try {
+      await window.u9FirebaseReady();
       const code = genCode();
       const myPid = pid.current;
       await db().ref(`rooms/${code}`).set({
@@ -2551,6 +1804,7 @@ function MultiGame({
     setError("");
     setBusy(true);
     try {
+      await window.u9FirebaseReady();
       const snap = await db().ref(`rooms/${code}`).once('value');
       if (!snap.exists()) { setError("Salle introuvable"); setBusy(false); return; }
       const data = snap.val();
@@ -2725,163 +1979,39 @@ function MultiGame({
   const isHost = room?.hostId === pid.current;
 
   // LOBBY JOIN
-  if (screen === "home_multi") return /*#__PURE__*/React.createElement("div", {
-    style: {
-      minHeight: "100vh",
-      background: "#0f172a",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: "max(28px,env(safe-area-inset-top,28px)) 20px 28px",
-      fontFamily: "system-ui,sans-serif"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 32,
-      fontWeight: 900,
-      color: GOLD,
-      letterSpacing: 4,
-      marginBottom: 24
-    }
-  }, "U9 Multijoueur"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#1e293b",
-      borderRadius: 20,
-      padding: "24px 20px",
-      width: "100%",
-      maxWidth: 340,
-      border: "1px solid #334155",
-      marginBottom: 16
-    }
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: createRoom,
-    disabled: busy,
-    style: {
-      width: "100%",
-      padding: "14px",
-      background: GOLD2,
-      color: "#111",
-      border: "none",
-      borderRadius: 12,
-      fontSize: 15,
-      fontWeight: 800,
-      cursor: "pointer",
-      marginBottom: 16,
-      opacity: busy ? 0.6 : 1
-    }
-  }, "\u2728 Cr\xE9er une partie"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 8,
-      marginBottom: 14
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      height: 1,
-      background: "#334155"
-    }
-  }), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 11,
-      color: "#475569"
-    }
-  }, "ou rejoindre"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      height: 1,
-      background: "#334155"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 8
-    }
-  }, /*#__PURE__*/React.createElement("input", {
-    type: "text",
-    placeholder: "CODE",
-    value: inputCode,
-    onChange: e => setInputCode(e.target.value.toUpperCase()),
-    maxLength: 4,
-    style: {
-      width: "100%",
-      padding: "11px 13px",
-      borderRadius: 10,
-      border: "1.5px solid #334155",
-      background: "#0f172a",
-      color: "#e2e8f0",
-      fontSize: 22,
-      fontFamily: "monospace",
-      outline: "none",
-      textAlign: "center",
-      letterSpacing: 6,
-      fontWeight: 700,
-      boxSizing: "border-box"
-    }
-  }), /*#__PURE__*/React.createElement("button", {
-    onClick: joinRoom,
-    disabled: busy,
-    style: {
-      width: "100%",
-      padding: "14px",
-      background: "#1e3a5f",
-      color: "#93c5fd",
-      border: "1px solid #2a4a6a",
-      borderRadius: 10,
-      fontSize: 14,
-      fontWeight: 700,
-      cursor: "pointer",
-      opacity: busy ? 0.6 : 1
-    }
-  }, "Rejoindre")), error && /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 12,
-      fontSize: 12,
-      color: "#f87171",
-      textAlign: "center"
-    }
-  }, error)), /*#__PURE__*/React.createElement("button", {
-    onClick: onQuit,
-    style: {
-      background: "transparent",
-      border: "1px solid #334155",
-      borderRadius: 10,
-      color: "#475569",
-      fontSize: 13,
-      cursor: "pointer",
-      padding: "10px 24px"
-    }
-  }, "\u2190 Retour"));
+  if (screen === "home_multi") return hx("div", { className: "u9-screen" },
+    hx(Suits),
+    hx("div", { style: { fontSize: 30, fontWeight: 900, color: GOLD, letterSpacing: 1, marginBottom: 22 } }, "U9 Multijoueur"),
+    hx("div", { className: "u9-panel", style: { marginBottom: 16 } },
+      hx(Btn, { primary: true, className: "wide", onClick: createRoom, disabled: busy }, "\u2728 Cr\xE9er une partie"),
+      hx("div", { style: { display: "flex", alignItems: "center", gap: 8, margin: "16px 0" } },
+        hx("div", { style: { flex: 1, height: 1, background: "rgba(255,255,255,.12)" } }),
+        hx("span", { style: { fontSize: 11, color: "#8fa0b8" } }, "ou rejoindre"),
+        hx("div", { style: { flex: 1, height: 1, background: "rgba(255,255,255,.12)" } })),
+      hx("input", {
+        type: "text",
+        placeholder: "CODE",
+        value: inputCode,
+        onChange: e => setInputCode(e.target.value.toUpperCase()),
+        maxLength: 4,
+        style: {
+          width: "100%", padding: "11px 13px", borderRadius: 12, border: "1.5px solid rgba(255,255,255,.14)",
+          background: "#0b1220", color: "#e2e8f0", fontSize: 22, fontFamily: "monospace", outline: "none",
+          textAlign: "center", letterSpacing: 6, fontWeight: 700, marginBottom: 10
+        }
+      }),
+      hx(Btn, { className: "wide", onClick: joinRoom, disabled: busy }, "Rejoindre"),
+      error && hx("div", { style: { marginTop: 12, fontSize: 12, color: "#f87171", textAlign: "center" } }, error)),
+    hx(Btn, { className: "ghost", onClick: onQuit, style: { fontSize: 13, padding: "10px 24px" } }, "\u2190 Retour"));
   if (screen === "lobby") return /*#__PURE__*/React.createElement("div", {
-    style: {
-      minHeight: "100vh",
-      background: "#0f172a",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: "max(28px,env(safe-area-inset-top,28px)) 20px 28px",
-      fontFamily: "system-ui,sans-serif",
-      color: "#e2e8f0"
-    }
+    className: "u9-screen"
   }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#1e293b",
-      borderRadius: 16,
-      padding: "18px 24px",
-      marginBottom: 20,
-      textAlign: "center",
-      border: "1px solid #334155",
-      width: "100%",
-      maxWidth: 320
-    }
+    className: "u9-panel",
+    style: { padding: "18px 24px", marginBottom: 20, textAlign: "center", maxWidth: 320 }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 12,
-      color: "#475569",
+      color: "#8fa0b8",
       marginBottom: 6,
       textTransform: "uppercase",
       letterSpacing: 1
@@ -2897,7 +2027,7 @@ function MultiGame({
   }, roomCode), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 11,
-      color: "#475569",
+      color: "#8fa0b8",
       marginTop: 6
     }
   }, "Partage ce code")), /*#__PURE__*/React.createElement("div", {
@@ -2921,8 +2051,9 @@ function MultiGame({
       padding: "11px 14px",
       borderRadius: 12,
       marginBottom: 8,
-      background: "#1e293b",
-      border: "1px solid #334155"
+      background: "rgba(255,255,255,.06)",
+      border: "1px solid rgba(255,255,255,.1)",
+      animation: "u9in .35s both"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2952,25 +2083,15 @@ function MultiGame({
       color: "#60a5fa",
       fontWeight: 700
     }
-  }, "TOI")))), isHost ? /*#__PURE__*/React.createElement("button", {
+  }, "TOI")))), isHost ? hx(Btn, {
+    primary: true,
     onClick: startGame,
     disabled: order.length < 2,
-    style: {
-      padding: "15px 32px",
-      background: order.length < 2 ? "#334155" : GOLD2,
-      color: "#111",
-      border: "none",
-      borderRadius: 14,
-      fontSize: 15,
-      fontWeight: 800,
-      cursor: order.length < 2 ? "not-allowed" : "pointer",
-      opacity: order.length < 2 ? 0.5 : 1,
-      marginBottom: 12
-    }
+    style: { padding: "15px 32px", marginBottom: 12 }
   }, "\uD83C\uDFB4 Lancer (", order.length, " joueurs)") : /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
-      color: "#475569",
+      color: "#8fa0b8",
       marginBottom: 12
     }
   }, "En attente de l'h\xF4te\u2026"), isHost && /*#__PURE__*/React.createElement("div", {
@@ -2995,7 +2116,7 @@ function MultiGame({
       background: "transparent",
       border: "1px solid #334155",
       borderRadius: 10,
-      color: "#475569",
+      color: "#8fa0b8",
       fontSize: 13,
       cursor: "pointer",
       padding: "10px 24px"
@@ -3044,12 +2165,11 @@ function MultiGame({
   if (!game || !room) return /*#__PURE__*/React.createElement("div", {
     style: {
       minHeight: "100vh",
-      background: "#0f172a",
+      background: "#0b1220",
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      fontFamily: "system-ui",
-      color: "#64748b"
+      color: "#8fa0b8"
     }
   }, "Connexion\u2026");
   const curPid = order[game.current];
@@ -3062,11 +2182,10 @@ function MultiGame({
   const selCards = myHand.filter(c => sel.includes(c.id));
   const selOk = sel.length > 0 && isValidPlay(selCards);
   const prevD = game.prevDiscard || null;
-  const topD = arr(game.discard || [])[0];
   const myColor = PC[myIdx % 8];
   const curColor = PC[game.current % 8];
   const others = order.map((id, i) => ({
-    id,
+    seat: i,
     name: room.players?.[id]?.name || id,
     avatar: room.players?.[id]?.avatar || "",
     color: PC[i % 8],
@@ -3087,12 +2206,16 @@ function MultiGame({
     selLen: sel.length,
     inDraw: inDraw,
     prevD: prevD,
-    topD: topD,
     isMyTurn: isMyTurn,
     curName: curName,
     curColor: curColor,
     others: others,
-    deck: arr(game.deck || []).length,
+    snap: {
+      me: myIdx,
+      seats: order.map(id => arr(game.hands?.[id] || [])),
+      discard: arr(game.discard || []),
+      deck: arr(game.deck || []).length
+    },
     log: log,
     hand: myHand,
     sel: sel,
@@ -3165,203 +2288,44 @@ function App() {
     myName: myName.trim(),
     onQuit: () => setMode("home")
   });
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      minHeight: "100vh",
-      background: "#0f172a",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: "max(28px,env(safe-area-inset-top,28px)) 20px 28px",
-      fontFamily: "system-ui,sans-serif",
-      overflowY: "auto"
-    }
-  }, showRules && /*#__PURE__*/React.createElement(RulesModal, {
-    onClose: () => setShowRules(false)
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: "center",
-      marginBottom: 28
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 64,
-      fontWeight: 900,
-      color: GOLD,
-      letterSpacing: 4,
-      textShadow: "0 0 40px rgba(232,200,74,0.3)"
-    }
-  }, "U9"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      color: "#475569",
-      fontSize: 11,
-      letterSpacing: 3,
-      textTransform: "uppercase",
-      marginTop: 6
-    }
-  }, "Jeu de cartes")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#1e293b",
-      borderRadius: 20,
-      padding: "24px 20px",
-      width: "100%",
-      maxWidth: 340,
-      border: "1px solid #334155",
-      marginBottom: 14
-    }
-  }, /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 13,
-      color: "#94a3b8",
-      marginBottom: 8,
-      fontWeight: 600,
-      marginTop: 0
-    }
-  }, "Ton pr\xE9nom"), /*#__PURE__*/React.createElement("input", {
-    type: "text",
-    placeholder: "Ex : Martin",
-    value: myName,
-    onChange: e => {
-      setMyName(e.target.value);
-      setNameError(false);
-    },
-    maxLength: 14,
-    style: {
-      width: "100%",
-      padding: "11px 13px",
-      borderRadius: 10,
-      border: `1.5px solid ${nameError ? "#ef4444" : "#334155"}`,
-      background: "#0f172a",
-      color: "#e2e8f0",
-      fontSize: 15,
-      fontFamily: "system-ui,sans-serif",
-      outline: "none",
-      marginBottom: nameError ? 4 : 20,
-      boxSizing: "border-box"
-    }
-  }), nameError && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#f87171",
-      marginBottom: 12
-    }
-  }, "Entre ton pr\xE9nom pour continuer"), mode === "home" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
-    onClick: () => {
-      if (checkName()) setMode("ai_select");
-    },
-    style: {
-      width: "100%",
-      padding: "14px",
-      background: "#1e3a5f",
-      color: "#93c5fd",
-      border: "1px solid #2a4a6a",
-      borderRadius: 12,
-      fontSize: 15,
-      fontWeight: 700,
-      cursor: "pointer",
-      marginBottom: 10
-    }
-  }, "\uD83E\uDD16 Jouer contre l'IA"), /*#__PURE__*/React.createElement("button", {
-    onClick: () => {
-      if (checkName()) setMode("multi");
-    },
-    style: {
-      width: "100%",
-      padding: "14px",
-      background: GOLD2,
-      color: "#111",
-      border: "none",
-      borderRadius: 12,
-      fontSize: 15,
-      fontWeight: 800,
-      cursor: "pointer",
-      marginBottom: 10
-    }
-  }, "\u2728 Cr\xE9er une partie multi"), /*#__PURE__*/React.createElement("button", {
-    onClick: () => {
-      if (checkName()) setMode("multi");
-    },
-    style: {
-      width: "100%",
-      padding: "14px",
-      background: "transparent",
-      color: "#64748b",
-      border: "1px solid #334155",
-      borderRadius: 12,
-      fontSize: 15,
-      fontWeight: 700,
-      cursor: "pointer"
-    }
-  }, "\uD83D\uDD17 Rejoindre une partie")), mode === "ai_select" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 13,
-      color: "#94a3b8",
-      marginBottom: 10,
-      fontWeight: 600
-    }
-  }, "Nombre d'adversaires IA"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 8,
-      justifyContent: "center",
-      marginBottom: 20
-    }
-  }, [1, 2, 3, 4].map(n => /*#__PURE__*/React.createElement("button", {
-    key: n,
-    onClick: () => setNumAI(n),
-    style: {
-      width: 58,
-      height: 58,
-      borderRadius: 14,
-      fontSize: 20,
-      fontWeight: 800,
-      cursor: "pointer",
-      border: "none",
-      background: numAI === n ? GOLD2 : "#0f172a",
-      color: numAI === n ? "#111" : "#475569",
-      transform: numAI === n ? "scale(1.1)" : "scale(1)",
-      transition: "all 0.15s",
-      boxShadow: numAI === n ? "0 0 18px rgba(232,200,74,0.3)" : "none"
-    }
-  }, n))), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setMode("ai"),
-    style: {
-      width: "100%",
-      padding: "14px",
-      background: GOLD2,
-      color: "#111",
-      border: "none",
-      borderRadius: 12,
-      fontSize: 15,
-      fontWeight: 800,
-      cursor: "pointer",
-      marginBottom: 10
-    }
-  }, "\uD83C\uDFB4 Lancer la partie"), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setMode("home"),
-    style: {
-      width: "100%",
-      padding: "10px",
-      background: "transparent",
-      color: "#475569",
-      border: "none",
-      borderRadius: 10,
-      fontSize: 13,
-      cursor: "pointer"
-    }
-  }, "\u2190 Retour"))), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setShowRules(true),
-    style: {
-      background: "transparent",
-      border: "1px solid #334155",
-      borderRadius: 10,
-      color: "#64748b",
-      fontSize: 13,
-      cursor: "pointer",
-      padding: "10px 24px"
-    }
-  }, "\uD83D\uDCD6 R\xE8gles du jeu"));
+  return hx("div", { className: "u9-screen" },
+    hx(Suits),
+    hx("div", { style: { textAlign: "center", marginBottom: 24 } }, hx(Brand),
+      hx("div", { style: { color: "#8fa0b8", fontSize: 11, letterSpacing: 3, textTransform: "uppercase" } }, "Jeu de cartes")),
+    hx("div", { className: "u9-panel", style: { marginBottom: 14 } },
+      hx("p", { style: { fontSize: 13, color: "#a9b7ca", marginBottom: 8, fontWeight: 600 } }, "Ton pr\xE9nom"),
+      hx("input", {
+        type: "text",
+        placeholder: "Ex : Martin",
+        value: myName,
+        onChange: e => {
+          setMyName(e.target.value);
+          setNameError(false);
+        },
+        maxLength: 14,
+        style: {
+          width: "100%", padding: "12px 13px", borderRadius: 12, fontSize: 16, outline: "none",
+          border: `1.5px solid ${nameError ? "#ef4444" : "rgba(255,255,255,.14)"}`,
+          background: "#0b1220", color: "#e2e8f0", marginBottom: nameError ? 4 : 20
+        }
+      }),
+      nameError && hx("div", { style: { fontSize: 11, color: "#f87171", marginBottom: 12 } }, "Entre ton pr\xE9nom pour continuer"),
+      mode === "home" && hx("div", { key: "menu", style: { animation: "u9in .3s both" } },
+        hx(Btn, { primary: true, className: "wide", onClick: () => { if (checkName()) setMode("ai_select"); } }, "\uD83E\uDD16 Jouer contre l'IA"),
+        hx(Btn, { className: "wide", onClick: () => { if (checkName()) setMode("multi"); } }, "\u2728 Cr\xE9er une partie multi"),
+        hx(Btn, { className: "wide ghost", style: { marginBottom: 0 }, onClick: () => { if (checkName()) setMode("multi"); } }, "\uD83D\uDD17 Rejoindre une partie")),
+      mode === "ai_select" && hx("div", { key: "ai", style: { animation: "u9in .3s both" } },
+        hx("p", { style: { fontSize: 13, color: "#a9b7ca", marginBottom: 10, fontWeight: 600 } }, "Nombre d'adversaires IA"),
+        hx("div", { style: { display: "flex", gap: 9, marginBottom: 20 } }, [1, 2, 3, 4].map(n => hx(Btn, {
+          key: n,
+          primary: numAI === n,
+          onClick: () => setNumAI(n),
+          style: { flex: 1, height: 56, padding: 0, fontSize: 20 }
+        }, n))),
+        hx(Btn, { primary: true, className: "wide", onClick: () => setMode("ai") }, "\uD83C\uDFB4 Lancer la partie"),
+        hx(Btn, { className: "wide ghost", style: { marginBottom: 0, border: "none", fontSize: 13 }, onClick: () => setMode("home") }, "\u2190 Retour"))),
+    hx(Btn, { className: "ghost", onClick: () => setShowRules(true), style: { fontSize: 13, padding: "10px 24px" } }, "\uD83D\uDCD6 R\xE8gles du jeu"),
+    showRules && hx(RulesModal, { onClose: () => setShowRules(false) }));
 }
 // ══════════════════════════════════════════
 // CONFIGURATEUR COULEURS DES CARTES (accessibilité / daltonisme)
