@@ -4168,7 +4168,7 @@ async function u9SendFriendRequest(toUid,toPseudo){
     }return;
   }
   await u9Set('users/'+toUid+'/friendRequests/'+window.U9_USER.uid,{from:window.U9_USER.pseudo,uid:window.U9_USER.uid,ts:Date.now()});
-  const token=await u9Get('users/'+toUid+'/fcmToken');
+  const token=await u9FriendToken(toUid,true);
   if(token)u9SendFCM(token,'Demande d\'ami U9',window.U9_USER.pseudo+' veut être votre ami !',{type:'friendRequest',senderName:window.U9_USER.pseudo});
   document.getElementById('u9-friend-search-result').innerHTML='<div style="color:#66bb6a;font-size:.8rem;padding:.3rem">Demande envoyée !</div>';
 }
@@ -4198,7 +4198,7 @@ async function u9AcceptFriend(uid,pseudo){
 }
 
 async function u9DeclineFriend(uid,pseudo){
-  const token=await u9Get('users/'+uid+'/fcmToken');
+  const token=await u9FriendToken(uid,true);
   if(token)u9SendFCM(token,'Demande refusée',window.U9_USER.pseudo+' a refusé votre demande.',{type:'friendDeclined',senderName:window.U9_USER.pseudo});
   await u9Del('users/'+window.U9_USER.uid+'/friendRequests/'+uid);
   u9RenderFriendRequests();
@@ -4238,11 +4238,24 @@ async function u9SendFCM(token,title,body,data){
     body:JSON.stringify({token,title,body:body||'',data:data||{}})});}catch(e){}
 }
 
+// Le compte est commun à 5 Rois, U9 et Total 10 : chaque appli range son jeton de notification
+// à part (users/{uid}/fcmTokens/{appli}), sinon une invitation ouvrirait la dernière appli
+// utilisée. L'ancien emplacement commun (users/{uid}/fcmToken) sert aux versions précédentes.
+/** Jeton de cette appli chez un ami. À défaut : l'ancien jeton commun, sauf si l'on sait
+ *  qu'il appartient à une autre appli (`anyApp` l'accepte : demandes d'ami, communes aux trois). */
+async function u9FriendToken(uid, anyApp) {
+  const [tokens, shared] = await Promise.all([u9Get('users/' + uid + '/fcmTokens'), u9Get('users/' + uid + '/fcmToken')]);
+  const known = tokens || {};
+  if (known.u9) return known.u9;
+  if (anyApp) return shared || Object.values(known)[0] || null;
+  return Object.values(known).includes(shared) ? null : shared;
+}
 async function u9UpdateFcmToken(token){
   window._u9FcmToken=token;
   if(!window.U9_USER)return;
   window.U9_USER.fcmToken=token;
-  await u9Set('users/'+window.U9_USER.uid+'/fcmToken',token);
+  const me='users/'+window.U9_USER.uid;
+  await Promise.all([u9Set(me+'/fcmTokens/u9',token),u9Set(me+'/fcmToken',token)]);
 }
 
 // Appelé depuis MainActivity
@@ -4336,7 +4349,7 @@ async function u9InviteFriend(uid,pseudo,roomCode){
   const btn=document.getElementById('u9-inv-'+uid);
   if(btn){btn.textContent='...';btn.disabled=true;}
   try{
-    const token=await u9Get('users/'+uid+'/fcmToken');
+    const token=await u9FriendToken(uid);
     if(!token){alert(pseudo+" n'a pas activé les notifications.");if(btn){btn.textContent='Inviter';btn.disabled=false;}return;}
     const workerUrl=window.APP_CONFIG?.FCM_WORKER_URL||'';
     if(workerUrl)await fetch(workerUrl,{method:'POST',headers:{'Content-Type':'application/json'},

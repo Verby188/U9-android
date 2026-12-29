@@ -22,8 +22,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             data.forEach { (key, value) -> putExtra(key, value) }
         }
 
+        // Un numéro par notification : sinon toutes ouvriraient la première invitation reçue.
+        val notifId = System.currentTimeMillis().toInt()
         val pendingIntent = PendingIntent.getActivity(
-            this, 0, intent,
+            this, notifId, intent,
             PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE
         )
 
@@ -39,7 +41,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             .build()
 
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.notify(System.currentTimeMillis().toInt(), notification)
+        manager.notify(notifId, notification)
     }
 
     override fun onNewToken(token: String) {
